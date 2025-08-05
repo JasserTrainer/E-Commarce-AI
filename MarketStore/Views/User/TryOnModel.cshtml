@@ -1,0 +1,102 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Image Upload</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .hero {
+            padding: 50px 0;
+            background: #f8f9fa;
+        }
+
+        .container-contact1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .contact1-pic {
+            margin-bottom: 20px;
+        }
+
+            .contact1-pic img {
+                max-width: 100%;
+                border-radius: 10px;
+            }
+
+        .contact1-form {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact1-form-title {
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .wrap-input1 {
+            margin-bottom: 20px;
+        }
+
+        .input1 {
+            width: 100%;
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+        }
+
+        .container-contact1-form-btn {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero with-pattern py-5 bg-light">
+        <div class="container-contact1">
+            <div class="contact1-pic">
+                <img src="~/images/upload.jpg" alt="upload_images">
+            </div>
+            <form asp-action="ImageUpload" class="contact1-form validate-form" enctype="multipart/form-data" method="post">
+                <span class="contact1-form-title">
+                    Upload Images
+                </span>
+                <br />
+                <br />
+                <label> Select Your Image </label>
+                <div class="wrap-input1 validate-input" data-validate="Person image is required">
+                    <input class="input1 form-control" type="file" name="PersonImage" accept="image/*">
+                </div>
+                <br />
+                <br />
+                <label> Upload Model Image </label>
+                <div class="wrap-input1 validate-input" data-validate="Shirt image is required">
+                    <input class="input1 form-control" type="file" name="ShirtImage" accept="image/*">
+                </div>
+
+                <div class="container-contact1-form-btn">
+                    <input type="submit" class="btn btn-success btn-block" value="Upload Images">
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
